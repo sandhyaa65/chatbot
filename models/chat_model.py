@@ -1,3 +1,4 @@
+from datetime import datetime
 from database.db import get_connection
 
 
@@ -45,5 +46,10 @@ class ChatModel:
 
         cursor.close()
         conn.close()
+
+        for row in result:
+            for key, value in row.items():
+                if isinstance(value, datetime):
+                    row[key] = value.isoformat()
 
         return result

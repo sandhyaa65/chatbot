@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, request
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 
@@ -14,8 +14,17 @@ from routes.auth_routes import auth_ns
 
 app = Flask(__name__)
 
+@app.before_request
+def normalize_auth_header():
+    auth = request.headers.get("Authorization")
+    if auth and not auth.startswith("Bearer "):
+        token = auth.split(" ")[-1]
+        request.environ["HTTP_AUTHORIZATION"] = f"Bearer {token}"
+
+
 app.config["JWT_SECRET_KEY"] = "8f5d3b9c1a2e7f6d4c8b0a9e5f1d3c7b6a2e9f4c8d1b7a5e3f6c9d0a2b4e8f1"
 app.config["JWT_TOKEN_LOCATION"] = ["headers"]
+app.config["JWT_HEADER_NAME"] = "Authorization"
 app.config["JWT_HEADER_TYPE"] = "Bearer"
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = False
 # app.config["JWT_COOKIE_HTTPONLY"] = True

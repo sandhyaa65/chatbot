@@ -11,6 +11,7 @@ ask_model = chat_ns.model("AskQuestion", {
 @chat_ns.route("/ask")
 class AskQuestion(Resource):
 
+    @chat_ns.doc(security="Bearer Auth")
     @chat_ns.expect(ask_model)
     def post(self):
         return ChatController.ask_question()
@@ -19,5 +20,6 @@ class AskQuestion(Resource):
 @chat_ns.route("/history")
 class History(Resource):
 
+    @chat_ns.doc(security="Bearer Auth")
     def get(self):
         return ChatController.get_chat_history()

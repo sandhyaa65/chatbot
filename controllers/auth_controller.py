@@ -1,4 +1,5 @@
 from flask import request
+from flask_jwt_extended import jwt_required
 from services.auth_service import AuthService
 
 
@@ -60,3 +61,11 @@ class AuthController:
             return result, 200
 
         return result, 401
+    
+    @staticmethod
+    @jwt_required()
+    def logout():
+        return {
+            "status": True,
+            "message": "Logout successful"
+        }, 200

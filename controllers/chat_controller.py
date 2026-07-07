@@ -9,6 +9,7 @@ class ChatController:
     @staticmethod
     @jwt_required()
     def ask_question():
+
         data = request.get_json()
 
         if not data:
@@ -46,10 +47,10 @@ class ChatController:
     @jwt_required()
     def get_chat_history():
         user_id = int(get_jwt_identity())
-
-        history = ChatModel.get_history(user_id)
+        history = ChatModel.get_history(user_id)   # <-- fixed here
 
         return {
             "status": True,
-            "data": history
+            "user_id": user_id,
+            "history": history
         }, 200
